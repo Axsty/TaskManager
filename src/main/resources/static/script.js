@@ -2,7 +2,7 @@ const output = document.getElementById("output");
 
 document.getElementById("btnCreate").addEventListener("click", () => {
     const title = document.getElementById("taskTitleInput").value;
-    if (!title) return alert("Please enter a task title");
+    if (!title) return alert("Enter a title for the task");
 
     fetch("http://localhost:8080/tasks", {
         method: "POST",
@@ -16,7 +16,7 @@ document.getElementById("btnCreate").addEventListener("click", () => {
 
 document.getElementById("btnReadById").addEventListener("click", () => {
     const id = document.getElementById("taskIdInput").value;
-    if (!id) return alert("Please enter an ID");
+    if (!id) return alert("Enter an ID");
 
     fetch(`http://localhost:8080/tasks/${id}`)
         .then(res => res.json())
@@ -34,7 +34,7 @@ document.getElementById("btnUpdate").addEventListener("click", () => {
     const id = document.getElementById("taskIdInput").value;
     const status = document.getElementById("taskStatusSelect").value;
 
-    if (!id) return alert("Please enter an ID");
+    if (!id) return alert("Enter an ID");
 
     fetch(`http://localhost:8080/tasks/${id}`, {
         method: "PUT",
@@ -48,7 +48,7 @@ document.getElementById("btnUpdate").addEventListener("click", () => {
 
 document.getElementById("btnDelete").addEventListener("click", () => {
     const id = document.getElementById("taskIdInput").value;
-    if (!id) return alert("Please enter an ID");
+    if (!id) return alert("Enter an ID");
 
     fetch(`http://localhost:8080/tasks/${id}`, {method: "DELETE"})
         .then(() => show({message: `Task ${id} deleted`}));
