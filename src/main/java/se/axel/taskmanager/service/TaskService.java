@@ -24,13 +24,11 @@ public class TaskService {
         return repo.save(task);
     }
 
-    @Transactional(readOnly = true)
     public Task getTaskById(Long id) {
         return repo.findById(id)
                 .orElseThrow(() -> new TaskNotFoundException(id));
     }
 
-    @Transactional(readOnly = true)
     public List<Task> getAllTasks() {
         return repo.findAll();
     }

@@ -1,8 +1,10 @@
 package se.axel.taskmanager.controller;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import se.axel.taskmanager.enums.TaskStatus;
+import se.axel.taskmanager.dto.CreateTaskRequest;
+import se.axel.taskmanager.dto.UpdateTaskRequest;
 import se.axel.taskmanager.model.Task;
 import se.axel.taskmanager.service.TaskService;
 
@@ -18,36 +20,33 @@ public class TaskController {
         this.service = service;
     }
 
-    public record createTaskRequest(String title) {
-    }
-
-    public record updateTaskRequest(TaskStatus status) {
-    }
-
     @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
-    public Task createTask(@RequestBody createTaskRequest createTaskRequest) {
-        return service.createTask(createTaskRequest.title);
+    public ResponseEntity<Task> createTask(@RequestBody CreateTaskRequest request) {
+        Task task = service.createTask(request.title());
+        return ResponseEntity.status(HttpStatus.CREATED).body(task);
     }
 
     @GetMapping("/{id}")
-    public Task getTaskById(@PathVariable Long id) {
-        return service.getTaskById(id);
+    public ResponseEntity<Task> getTaskById(@PathVariable Long id) {
+        Task task = service.getTaskById(id);
+        return ResponseEntity.ok(task);
     }
 
     @GetMapping
-    public List<Task> getAllTasks() {
-        return service.getAllTasks();
+    public ResponseEntity<List<Task>> getAllTasks() {
+        List<Task> tasks = service.getAllTasks();
+        return ResponseEntity.ok(tasks);
     }
 
     @PutMapping("/{id}")
-    public Task updateTask(@PathVariable Long id, @RequestBody updateTaskRequest updateTaskRequest) {
-        return service.updateTask(id, updateTaskRequest.status);
+    public ResponseEntity<Task> updateTask(@PathVariable Long id, @RequestBody UpdateTaskRequest request) {
+        Task task = service.updateTask(id, request.status());
+        return ResponseEntity.ok(task);
     }
 
     @DeleteMapping("/{id}")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void deleteTask(@PathVariable Long id) {
+    public ResponseEntity<Void> deleteTask(@PathVariable Long id) {
         service.deleteTask(id);
+        return ResponseEntity.noContent().build();
     }
 }
